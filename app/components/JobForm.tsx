@@ -92,7 +92,7 @@ export default function JobForm({ initialStatus,  }: JobFormProps) {
             <form onSubmit={handleSubmit} className="bg-gray-50">
                 <div className="flex flex-col gap-2 border-2 border-black w-md pb-3 pl-5 pr-5">
                     <div className="flex justify-end pt-5">
-                        <button className="cursor-pointer text-red-600 text-2xl bg-gray-50 w-10 text-end" onClick={() => router.back()}>X</button>
+                        <button type="button" className="cursor-pointer text-red-600 text-2xl bg-gray-50 w-10 text-end" onClick={() => router.back()}>X</button>
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                         <div className="flex flex-col">
