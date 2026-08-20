@@ -1,0 +1,37 @@
+import { prisma } from "@/app/lib/prisma";
+import { NextResponse } from "next/server";
+
+export async function DELETE(request: Request, { params } : { params : Promise<{id: string}>}) {
+    const {id} = await params;
+    const jobId = parseInt(id);
+
+    const deletedJob = await prisma.job.delete ({
+        where: {id : jobId}
+    })
+
+    return NextResponse.json(deletedJob, {status:200});
+}
+
+export async function PATCH(request: Request, { params } : { params : Promise<{ id: string }> }) {
+    const { id } = await params;
+
+    const jobId = parseInt(id);
+
+    const { status, position, salary, company, desc, location, tag, url } = await request.json();
+
+    const updated = await prisma.job.update({
+        where: { id: jobId },
+        data: {
+            status,
+            position,
+            salary: salary || null,
+            company,
+            description: desc || null,
+            location: location || null,
+            tag: tag || null,
+            url: url || null,
+        },
+    });
+    
+    return NextResponse.json(updated, { status: 200 });
+}
