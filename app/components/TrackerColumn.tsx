@@ -74,7 +74,7 @@ export default function TrackerColumn( {status} : {status : string}) {
                 </div>  
 
                 {jobs.filter((job) => job.status === status).map((job) => (
-                    <div key={job.id} className="flex flex-col gap-2">
+                    <div key={job.id} className="flex flex-col">
                         <div key={job.id} onClick={() => setDeleteJobId(prev => prev === job.id ? null : job.id)} className="relative bg-white/50 text-white p-5 border border-black mx-5 rounded-lg flex flex-row justify-between cursor-pointer box-shadow-md hover:shadow-lg transition-shadow duration-300">
                             <JobCard job={job} handleDel={() => handleDelete(job.id)}/>
                             <div className="flex flex-row">
@@ -87,7 +87,10 @@ export default function TrackerColumn( {status} : {status : string}) {
                             </div>
                         </div>
                         {deleteJobId === job.id && (
-                            <div className={`${deleteBtn === job.id ? 'bg-red-500/50' : 'bg-red-500'} text-white p-3 text-center border mx-5 rounded-lg cursor-pointer`} onClick={() => {setDeleteBtn(job.id); handleDelete(job.id);}}>Delete</div>
+                            <div className="grid grid-cols-[auto_auto] pl-5 pr-5 pt-1">
+                                <div className={`${deleteBtn === job.id ? 'bg-red-500/50' : 'bg-red-500'} row-span-1 text-white p-3 text-center border rounded-lg cursor-pointer`} onClick={() => {setDeleteBtn(job.id); handleDelete(job.id);}}>Delete</div>
+                                <div className="bg-blue-500 text-white p-3 text-center border rounded-lg row-span-1 cursor-pointer" onClick={() => router.push(`/addJob?edit=${job.id}`)}>Edit</div>
+                            </div>
                         )}
                     </div>
                 ))}

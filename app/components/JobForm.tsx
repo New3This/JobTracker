@@ -10,7 +10,7 @@ type JobFormProps = {
 };
 
 
-export default function JobForm({ initialStatus,  }: JobFormProps) {
+export default function JobForm({ initialStatus  }: JobFormProps) {
     const [company, setCompany] = useState("");
     const [position, setPosition] = useState("");
     const [location, setLocation] = useState("");
@@ -105,20 +105,20 @@ export default function JobForm({ initialStatus,  }: JobFormProps) {
                         </div>
                         <div className="flex flex-col">
                             <label>Location: </label>
-                            <input className="border-2 border-black p-2 text-xl" value={location} onChange={(e) => setLocation(e.target.value)} />
+                            <input className="border-2 border-black p-2 text-xl" value={location ? location.toString() : ''} onChange={(e) => setLocation(e.target.value)} />
                         </div>
                         <div className="flex flex-col">
                             <label>Salary: </label>
-                            <input className="border-2 border-black p-2 text-xl" onChange={(e) => setSalary(e.target.value ? Number(e.target.value) : null)}/>
+                            <input className="border-2 border-black p-2 text-xl" value={salary ? salary.toString() : ''} onChange={(e) => setSalary(e.target.value ? Number(e.target.value) : null)} placeholder="0"/>
                         </div>
                     </div>
 
                     <label>Job URL: </label>
-                    <input className="border-2 border-black p-2 text-xl" type="url" onChange={(e) => setURL(e.target.value)}/>
+                    <input className="border-2 border-black p-2 text-xl" type="url" value={url ? url : ''} onChange={(e) => setURL(e.target.value)} placeholder="https://example.job.com/"/>
                     <label>Tags: </label>
-                    <input className="border-2 border-black p-2 text-xl" onChange={(e) => setTags(e.target.value)}/>
+                    <input className="border-2 border-black p-2 text-xl" value={tags ? tags : ''} onChange={(e) => setTags(e.target.value)} placeholder="NextJS, Prisma, Fullstack"/>
                     <label>Description: </label>
-                    <input className="border-2 border-black p-2 text-xl" onChange={(e) => setDescription(e.target.value)}/>
+                    <input className="border-2 border-black p-2 text-xl" value={description ? description : ''} onChange={(e) => setDescription(e.target.value)} placeholder="Job description"/>
                     <button className="b-1 border-black bg-blue-200 p-5 text-2xl cursor-pointer hover:bg-blue-300" type="submit">Submit</button>
                 </div>
             </form>

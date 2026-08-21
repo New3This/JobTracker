@@ -1,7 +1,7 @@
 import { prisma } from "@/app/lib/prisma";
 import { NextResponse } from "next/server";
 
-export async function DELETE(request: Request, { params } : { params : Promise<{id: string}>}) {
+export async function DELETE({ params } : { params : Promise<{id: string}>}) {
     const {id} = await params;
     const jobId = parseInt(id);
 
@@ -24,12 +24,12 @@ export async function PATCH(request: Request, { params } : { params : Promise<{ 
         data: {
             status,
             position,
-            salary: salary || null,
+            salary: salary || undefined,
             company,
-            description: desc || null,
-            location: location || null,
-            tag: tag || null,
-            url: url || null,
+            description: desc || undefined,
+            location: location || undefined,
+            tag: tag || undefined,
+            url: url || undefined,
         },
     });
     

@@ -2,6 +2,12 @@ import "./globals.css";
 import { JobProvider } from "./context/JobContent";
 import Navbar from "./components/Navbar";
 import { getUser } from "./lib/auth";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Job Tracker",
+  description: "A job tracking application built with Next.js, TypeScript and Prisma",
+};
 
 export default async function Layout({
   modal,
