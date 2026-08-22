@@ -3,6 +3,7 @@ import { JobProvider } from "./context/JobContent";
 import Navbar from "./components/Navbar";
 import { getUser } from "./lib/auth";
 import { Metadata } from "next";
+import Footer from "./components/Footer";
 
 export const metadata: Metadata = {
   title: "Job Tracker",
@@ -25,6 +26,7 @@ export default async function Layout({
           {children}
           {modal}
         </JobProvider>
+        <Footer/>
       </body>
     </html>
   );

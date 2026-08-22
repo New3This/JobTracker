@@ -21,7 +21,7 @@ export default function Navbar({ user }: { user: TokenType | null }) {
     return (
         <nav className="flex items-center justify-between bg-amber-50 p-4">
 
-             <Link href={"/pages/homepage"}>
+            <Link href={"/pages/homepage"}>
                     <div className="cursor-pointer text-3xl">Application Tracker</div>
             </Link>     
 
