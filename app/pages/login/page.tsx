@@ -6,7 +6,8 @@ import { SyntheticEvent, useState } from "react";
 export default function Login() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
-    
+    const [error, setError] = useState("");
+
     const handleSubmit = async (e:SyntheticEvent<HTMLFormElement>) => {
         e.preventDefault();
         const response = await fetch("/api/auth/login", {
@@ -24,6 +25,9 @@ export default function Login() {
         if (response.ok) {
             // full navigation so browser applies Set-Cookie before the next request
             window.location.href = "/";
+        }
+        else {
+            setError(data.error);
         }
     }
     
@@ -44,7 +48,9 @@ export default function Login() {
 
                     <button type="submit" className="mt-2 bg-amber-500 text-white py-2 rounded-md hover:bg-amber-600">Sign In</button>
                 </form>
-
+                {error && (
+                    <div className="text-red-600 text-center p-3 font-semibold">{error}</div>
+                )}
                 <div className="text-center text-sm text-gray-600">
                     Don't have an account? <Link href="/pages/register" className="text-amber-600 font-medium">Register</Link>
                 </div>

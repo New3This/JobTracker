@@ -20,7 +20,7 @@ export async function POST(request: Request) {
         const validPassword = await bcrypt.compare(password, existingUser.password);
 
         if (!validPassword) {
-            return NextResponse.json({error: "Password is not valid"}, {status:401})
+            return NextResponse.json({error: "Incorrect Password"}, {status:401})
         }
         
         const token = createToken(existingUser.id, existingUser.username, existingUser.email);

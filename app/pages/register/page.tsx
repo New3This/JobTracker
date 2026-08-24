@@ -7,7 +7,8 @@ export default function Register () {
     const [email, setEmail] = useState("");
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
-
+    const [error, setError] = useState<string[] | null>(null);
+    
     const handleSubmit = async (e:SyntheticEvent<HTMLFormElement>) => {
         e.preventDefault();
         const response = await fetch("/api/auth/register", {
@@ -25,6 +26,9 @@ export default function Register () {
         if (response.ok) {
             // full navigation so browser applies Set-Cookie before the next request
             window.location.href = "/";
+        }
+        else {
+            setError(data.errorArray);
         }
     }
     
@@ -51,6 +55,18 @@ export default function Register () {
                     <button type="submit" className="mt-2 w-full bg-amber-500 text-white py-2 rounded-md hover:bg-amber-600">Create account</button>
                 </form>
 
+                {error && (
+                    <>
+                        <div>Password must: </div> 
+
+
+                        <ul className="list-disc ml-7">
+                                {error?.map((err) => (
+                                    <li key={err} className="text-sm text-red-600">{err}</li>
+                            ))}
+                        </ul>
+                    </>
+                )}
                 <div className="text-center text-sm text-gray-600 mt-4">
                     Already have an account? <Link href="/pages/login" className="text-amber-600 font-medium">Login</Link>
                 </div>
